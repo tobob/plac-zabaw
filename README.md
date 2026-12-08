@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <a href="https://pastelki.club">Pastelki: free SVG pictures and colouring pages for kids — pastelki.club</a>
+</p>
+
+<p align="center">
   <img src="docs/media/chmurka.gif" width="260" alt="W chmurce: frosted cloud, drifting pastel glows, light motes and a touch ripple" />
   <img src="docs/media/effects.gif" width="260" alt="Confetti, jelly metaballs and fruit dropped into a basket" />
 </p>
