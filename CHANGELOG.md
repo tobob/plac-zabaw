@@ -5,3 +5,7 @@ versions are the store versions (`expo.version`). Store "What's New" texts per l
 `store/whats-new.json`.
 
 ## [Unreleased]
+
+### Added
+
+- Eleven effect screens (cloud design lab, confetti, glitter trail, metaballs, fruit basket, pond, parallax meadow, night sky shader, bubbles, shape morphing, xylophone) on a cloud-styled home screen.

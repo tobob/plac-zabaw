@@ -8,16 +8,22 @@ Plik studia: czytaj go zanim zaczniesz pracę nad aplikacją, a po każdej istot
 | iOS bundle ID | `com.tobob.placzabaw` |
 | Android package | `com.tobob.placzabaw` |
 | EAS | konto `tobobu`, projectId w `app.json` → `extra.eas.projectId` (`studio link plac-zabaw`) |
-| Repo | `github.com/tobob/plac-zabaw` (do założenia) |
+| Repo | `github.com/tobob/plac-zabaw` (publiczne, MIT) |
 | Utworzona | 2026-12-08 |
 
 ## Co robi
 
-TODO: 2–3 zdania. Dla kogo, główny ekran, co jest offline / co wymaga sieci.
+Plac zabaw / laboratorium efektów (Skia + Reanimated 4 + Gesture Handler 3) dla dzieci 2–6 lat: 11 ekranów-efektów, pierwszy „W chmurce” to wzorzec klimatu nowych aplikacji (prośba Boba 2026-12-08). Całkowicie offline, bez uprawnień i analityki. Nie jest planowana do sklepu — to publiczne repo do pokazywania i testowania.
 
 ## Architektura i pułapki
 
-TODO: kluczowe pliki, uprawnienia (lokalizacja, powiadomienia…), widgety, natywne moduły.
+- Ekrany: `src/app/<efekt>.tsx`, rejestr kafelków `src/effects/registry.ts`, cząsteczki `src/fx/`, shadery chmur `src/fx/cloud-shaders.ts`, synth `src/audio/synth.ts`.
+- Skia 2.14: `SkPath` jest niemutowalny → `Skia.PathBuilder.Make()…build()`.
+- React Compiler: shared values tylko przez `.get()/.set()` (lint `react-hooks/immutability`).
+- react-native-audio-api 1.0.2: plugin domyślnie dodaje tło audio i foreground service — w `app.json` wyłączone (`iosBackgroundMode: false`, `androidForegroundService: false`, `androidPermissions: []`).
+- Symulator: Xcode 27 nie ma Simulator.app ani SimulatorKit (idb ui tap nie działa). Zrzuty robi tryb demo: `xcrun simctl launch <udid> com.tobob.placzabaw -demoRoute /chmurka -demo 1`.
+- Debug build bez dev-clienta łączy się z Metro na 8081 (inne projekty!). Ustaw port: `xcrun simctl spawn <udid> defaults write com.tobob.placzabaw RCT_jsLocation localhost:8095`.
+- Własny symulator: „iPhone 17 Pro (Plac)” (C8B1A01E-3BD2-4B9C-9B01-1940851BBB3B), Metro na 8095.
 
 ## Sklepy
 
@@ -25,3 +31,5 @@ TODO: kluczowe pliki, uprawnienia (lokalizacja, powiadomienia…), widgety, naty
 - **Android:** nie wydana
 
 ## Historia
+
+- 2026-12-08: utworzona (`studio new`), 11 ekranów efektów + „W chmurce”, zrzuty i GIF-y w `docs/`, publiczne repo.

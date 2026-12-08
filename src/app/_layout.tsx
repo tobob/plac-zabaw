@@ -1,18 +1,30 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { router, Stack, type Href } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { DEMO_ROUTE } from '@/dev/demo';
+import { cream } from '@/theme/tokens';
 
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
+  useEffect(() => {
+    if (!DEMO_ROUTE) return;
+    const t = setTimeout(() => router.push(DEMO_ROUTE as Href), 300);
+    return () => clearTimeout(t);
+  }, []);
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: cream.DEFAULT }}>
+      <StatusBar style="dark" />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: cream.DEFAULT },
+          animation: 'fade',
+          animationDuration: 250,
+          // Edge swipes would steal finger-painting strokes; the big back button is the way out.
+          gestureEnabled: false,
+        }}
+      />
+    </GestureHandlerRootView>
   );
 }
