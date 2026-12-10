@@ -33,3 +33,4 @@ Plac zabaw / laboratorium efektów (Skia + Reanimated 4 + Gesture Handler 3) dla
 ## Historia
 
 - 2026-12-08: utworzona (`studio new`), 11 ekranów efektów + „W chmurce”, zrzuty i GIF-y w `docs/`, publiczne repo.
+- 2026-12-10: ikona i splash to nowy znak Pastelki (kredka z gwiazdką, docs/BRAND.md §4 w repo pastelki, Bob 2026-12-10) zamiast starej smukłej kredki; `assets/images/*` z `brand/logo`, ikona Androida: tło krem + słoneczne koło, pierwszy plan i monochromatyczna sylwetka ze znakiem. Bez builda (aplikacja nie jest w sklepach); lokalny `ios/` (gitignorowany) ma jeszcze starą ikonę do następnego `expo prebuild`.
