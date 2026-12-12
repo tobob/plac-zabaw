@@ -45,3 +45,11 @@ example
 # Continuous Native Generation
 /ios
 /android
+
+# Google Play / Google Cloud service account keys (never commit; keep them in ~/.secrets/google-play)
+*service-account*.json
+*service_account*.json
+google-play*.json
+play-store*.json
+pc-api-*.json
+# google-play-key marker
