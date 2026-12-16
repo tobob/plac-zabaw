@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  Not in the App Store yet. More apps for kids: <a href="https://pastelki.club/en/apps?utm_source=github&utm_medium=readme&utm_campaign=plac-zabaw">pastelki.club/en/apps</a>
+</p>
+
+<p align="center">
   <a href="https://pastelki.club">Pastelki: free SVG pictures and colouring pages for kids — pastelki.club</a>
 </p>
 
