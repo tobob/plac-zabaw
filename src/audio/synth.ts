@@ -3,7 +3,15 @@
  * Soft timbres only (BRAND.md §13): sine/triangle partials, short envelopes, a master gain as limiter
  * headroom. No microphone, no recording, no background audio (see app.json plugin options).
  */
+import * as Device from 'expo-device';
 import { AudioContext, AudioManager, type GainNode } from 'react-native-audio-api';
+
+/**
+ * Simulators and emulators play silently (studio rule, Bob 2026-12-20): the agents' test runs would come out of his
+ * Mac's speakers. Everything still runs, only the master gain is 0. Real devices and store builds are untouched.
+ * `EXPO_PUBLIC_SIM_SOUND=1` turns the sound back on for a listening check.
+ */
+const SILENT = !Device.isDevice && process.env.EXPO_PUBLIC_SIM_SOUND !== '1';
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -14,7 +22,7 @@ function context(): { ctx: AudioContext; master: GainNode } {
     AudioManager.setSystemOptions({ ios: { category: 'ambient', mode: 'default', options: ['mixWithOthers'] } });
     ctx = new AudioContext({ latencyHint: 'interactive' });
     master = ctx.createGain();
-    master.gain.value = 0.5;
+    master.gain.value = SILENT ? 0 : 0.5;
     master.connect(ctx.destination);
   }
   if (ctx.state === 'suspended') void ctx.resume();
