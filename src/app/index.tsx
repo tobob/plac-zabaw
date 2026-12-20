@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CloudBackdrop } from '@/components/cloud-backdrop';
-import { TileArt } from '@/components/tile-art';
+import { TileArt, WowTile } from '@/components/tile-art';
 import { EFFECTS } from '@/effects/registry';
 import { accents, FONT, ink, RADIUS } from '@/theme/tokens';
 
@@ -32,27 +32,36 @@ export default function Home() {
           Plac zabaw
         </Text>
         <Text style={styles.lead}>Efekty Skia + Reanimated dla dzieci 2–6 lat. Dotknij obrazka.</Text>
-        <View style={[styles.grid, { gap: GAP }]}>
-          {EFFECTS.map((e) => (
-            <Pressable
-              key={e.id}
-              accessibilityRole="button"
-              accessibilityLabel={e.title}
-              onPress={() => router.push(e.href)}
-              style={({ pressed }) => [styles.tile, { width: tile, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
-            >
-              <View style={[styles.art, { backgroundColor: `${accents[e.accent].tint}B3` }]}>
-                <TileArt id={e.id} size={tile - 16} />
-              </View>
-              <Text style={styles.label} numberOfLines={1}>
-                {e.title}
+        {(['classic', 'wow'] as const).map((section) => (
+          <View key={section}>
+            {section === 'wow' ? (
+              <Text style={styles.section} accessibilityRole="header">
+                Wow
               </Text>
-              <Text style={styles.tech} numberOfLines={1}>
-                {e.tech}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
+            ) : null}
+            <View style={[styles.grid, { gap: GAP }]}>
+              {EFFECTS.filter((e) => (e.section ?? 'classic') === section).map((e) => (
+                <Pressable
+                  key={e.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={e.title}
+                  onPress={() => router.push(e.href)}
+                  style={({ pressed }) => [styles.tile, { width: tile, transform: [{ scale: pressed ? 0.97 : 1 }] }]}
+                >
+                  <View style={[styles.art, { backgroundColor: `${accents[e.accent].tint}B3` }]}>
+                    {e.art ? <WowTile art={e.art} accent={e.accent} size={tile - 16} /> : <TileArt id={e.id} size={tile - 16} />}
+                  </View>
+                  <Text style={styles.label} numberOfLines={1}>
+                    {e.title}
+                  </Text>
+                  <Text style={styles.tech} numberOfLines={1}>
+                    {e.tech}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        ))}
       </ScrollView>
     </View>
   );
@@ -62,6 +71,7 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   title: { fontFamily: FONT, fontSize: 36, fontWeight: '800', color: ink.DEFAULT, letterSpacing: -0.5 },
   lead: { fontFamily: FONT, fontSize: 16, color: ink.soft, marginTop: 4, marginBottom: 20 },
+  section: { fontFamily: FONT, fontSize: 28, fontWeight: '800', color: ink.DEFAULT, marginTop: 28, marginBottom: 14 },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   tile: {
     backgroundColor: 'rgba(255,255,255,0.55)',

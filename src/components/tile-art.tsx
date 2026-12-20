@@ -16,10 +16,11 @@ import {
 } from '@shopify/react-native-skia';
 import { useMemo } from 'react';
 
+import type { ArtId } from '@/art/pastelki';
 import { art } from '@/art/svg';
 import type { EffectId } from '@/effects/registry';
 import { hash01, starPath } from '@/lib/shapes';
-import { accents, cream, ink, meadow, night, RAINBOW } from '@/theme/tokens';
+import { accents, type Accent, cream, ink, meadow, night, RAINBOW } from '@/theme/tokens';
 
 /** Static Skia picture for each home tile: one clear motif, no text (the child "reads" the picture). */
 export function TileArt({ id, size }: { id: EffectId; size: number }) {
@@ -214,4 +215,21 @@ function Motif({ id }: { id: EffectId }) {
         </Group>
       );
   }
+}
+
+/** Tile art for the "Wow" screens: a soft accent disc with a Pastelki picture on it. */
+export function WowTile({ art: id, accent, size }: { art: ArtId; accent: Accent; size: number }) {
+  const s = size / 100;
+  return (
+    <Canvas style={{ width: size, height: size }} pointerEvents="none">
+      <Group transform={[{ scale: s }]}>
+        <Circle cx={50} cy={50} r={44}>
+          <RadialGradient c={vec(36, 30)} r={70} colors={['#FFFFFF', accents[accent].soft, accents[accent].DEFAULT]} />
+        </Circle>
+        <Group transform={[{ translateX: 17 }, { translateY: 17 }, { scale: 0.66 }]}>
+          <ImageSVG svg={art(id)} x={0} y={0} width={100} height={100} />
+        </Group>
+      </Group>
+    </Canvas>
+  );
 }

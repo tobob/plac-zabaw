@@ -1,9 +1,10 @@
 import { Canvas, Path, Skia } from '@shopify/react-native-skia';
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useFpsLog } from '@/dev/fps';
 import { ink, TOUCH } from '@/theme/tokens';
 
 const ARROW = Skia.Path.MakeFromSVGString('M30 14 L18 26 L30 38')!;
@@ -23,6 +24,7 @@ export function ScreenFrame({
   accessory?: ReactNode;
 }) {
   const insets = useSafeAreaInsets();
+  useFpsLog(usePathname());
   return (
     <View style={[styles.root, { backgroundColor: background }]}>
       {children}

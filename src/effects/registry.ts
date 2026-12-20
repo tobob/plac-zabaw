@@ -1,5 +1,6 @@
 import type { Href } from 'expo-router';
 
+import type { ArtId } from '@/art/pastelki';
 import type { Accent } from '@/theme/tokens';
 
 export type EffectId =
@@ -13,7 +14,18 @@ export type EffectId =
   | 'niebo'
   | 'banki'
   | 'ksztalty'
-  | 'cymbalki';
+  | 'cymbalki'
+  | 'zywa'
+  | 'dzien'
+  | 'mydlane'
+  | 'sadzawka'
+  | 'snieg'
+  | 'drzewo'
+  | 'akwarela'
+  | 'galareta'
+  | 'kreslenie'
+  | 'pady'
+  | 'szklo';
 
 export type Effect = {
   id: EffectId;
@@ -23,6 +35,9 @@ export type Effect = {
   /** What the screen demonstrates, for grown-ups and the README. */
   tech: string;
   accent: Accent;
+  /** 'wow' screens (2026-12-20 lab) live in their own home section and use a Pastelki picture as tile art. */
+  section?: 'wow';
+  art?: ArtId;
 };
 
 export const EFFECTS: Effect[] = [
@@ -37,4 +52,16 @@ export const EFFECTS: Effect[] = [
   { id: 'banki', href: '/banki', title: 'Bańki', tech: 'Wobble, pop burst, sound', accent: 'sky' },
   { id: 'ksztalty', href: '/ksztalty', title: 'Kształty', tech: 'Path morphing', accent: 'peach' },
   { id: 'cymbalki', href: '/cymbalki', title: 'Cymbałki', tech: 'react-native-audio-api, glissando', accent: 'berry' },
+  // --- Wow: advanced techniques from the *-mastery skills, each verified on a device/simulator ---
+  { id: 'zywa', href: '/zywa', title: 'Żywa Pastelka', tech: 'SVG puppet rig + magic dust', accent: 'rose', section: 'wow', art: 'sheep' },
+  { id: 'dzien', href: '/dzien', title: 'Dzień i noc', tech: 'Sky phases, aurora, parallax stars', accent: 'plum', section: 'wow', art: 'sun' },
+  { id: 'mydlane', href: '/mydlane', title: 'Mydlane bańki', tech: 'Thin-film shader + pop sounds', accent: 'sky', section: 'wow', art: 'cloud' },
+  { id: 'sadzawka', href: '/sadzawka', title: 'Sadzawka', tech: 'Caustics, ripples, boids fish', accent: 'sky', section: 'wow', art: 'fish' },
+  { id: 'snieg', href: '/snieg', title: 'Śnieg', tech: 'Atlas flakes + settling heightfield', accent: 'plum', section: 'wow', art: 'hedgehog' },
+  { id: 'drzewo', href: '/drzewo', title: 'Rosnące drzewo', tech: 'Procedural growth + blossoms', accent: 'leaf', section: 'wow', art: 'tree' },
+  { id: 'akwarela', href: '/akwarela', title: 'Akwarela', tech: 'Wet-brush reveal, noise wash', accent: 'rose', section: 'wow', art: 'butterfly' },
+  { id: 'galareta', href: '/galareta', title: 'Galareta', tech: 'Mesh warp + under-damped spring', accent: 'peach', section: 'wow', art: 'bee' },
+  { id: 'kreslenie', href: '/kreslenie', title: 'Kreślenie', tech: 'Follow-the-path tracing, notes', accent: 'sun', section: 'wow', art: 'strawberry' },
+  { id: 'pady', href: '/pady', title: 'Pady muzyczne', tech: 'Multi-touch pentatonic, audio glow', accent: 'berry', section: 'wow', art: 'apple' },
+  { id: 'szklo', href: '/szklo', title: 'Szklana lupa', tech: 'Liquid glass: refraction + magnify', accent: 'sky', section: 'wow', art: 'ladybug' },
 ];
